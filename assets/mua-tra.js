@@ -45,7 +45,7 @@
     $('#nudge').hidden = n >= 6;
     if (n < 6) {
       $('#nudge').dataset.to = up;
-      $('#nudge').textContent = `Thêm ${vnd(price(up) - price(n))} là bà con có ${up} hộp, tiết kiệm ${vnd(less(up))}. Bấm vào đây để lấy ${up} hộp`;
+      $('#nudge').textContent = `Thêm ${vnd(price(up) - price(n))} là có ${up} hộp, tiết kiệm ${vnd(less(up))}. Bấm vào đây để lấy ${up} hộp`;
     }
     label();
   };
@@ -57,9 +57,9 @@
 
   const cleanPhone = () => E('phone').value.replace(/[^\d+]/g, '');
   const checks = {
-    name: () => E('name').value.trim() ? '' : 'Bà con ghi giúp họ tên.',
-    phone: () => /^(\+?84|0)\d{9,10}$/.test(cleanPhone()) ? '' : 'Số điện thoại chưa đủ, bà con xem lại giúp.',
-    address: () => E('address').value.trim() ? '' : 'Bà con ghi giúp địa chỉ nhận hàng.'
+    name: () => E('name').value.trim() ? '' : 'Vui lòng ghi họ tên.',
+    phone: () => /^(\+?84|0)\d{9,10}$/.test(cleanPhone()) ? '' : 'Số điện thoại chưa đúng, vui lòng xem lại.',
+    address: () => E('address').value.trim() ? '' : 'Vui lòng ghi địa chỉ nhận hàng.'
   };
   const check = n => {
     const m = checks[n]();
@@ -94,15 +94,15 @@
       const res = await fetch(f.dataset.url, {method: 'POST', body: data});
       const reply = await res.json();
       if (!reply.ok) throw Object.assign(new Error('not saved'), {code: 2});
-      $('#done-tip').textContent = `${n} hộp, ${sum}, miễn phí giao. Tôi sẽ gọi số ${cleanPhone()} để xác nhận rồi gửi trà đi. Nhận trà rồi bà con mới trả tiền.`;
+      $('#done-tip').textContent = `${n} hộp, ${sum}, miễn phí giao. Cửa hàng sẽ gọi số ${cleanPhone()} để xác nhận rồi gửi trà đi. Nhận trà rồi mới trả tiền.`;
       $('#fields').hidden = true; $('#done').hidden = false;
       $('#done').focus({preventScroll: true});
       f.scrollIntoView({block: 'start'});
     } catch (err) {
       // mã 1: không đọc được trả lời của nơi nhận đơn; mã 2: nơi nhận trả lời là chưa ghi được
-      $('#e-send').textContent = `Đơn chưa gửi được (mã ${err.code === 2 ? 2 : 1}). Bà con gửi đơn cho tôi bằng một trong hai nút dưới đây, đơn đã viết sẵn.`;
+      $('#e-send').textContent = `Đơn chưa gửi được (mã ${err.code === 2 ? 2 : 1}). Vui lòng gửi đơn bằng một trong hai nút dưới đây, đơn đã viết sẵn.`;
       $('#b-sms').href = `sms:${PHONE}?&body=${encodeURIComponent(orderText())}`;
-      $('#b-tip').textContent = 'Hoặc gọi 0384 176 477, tôi ghi đơn giúp.';
+      $('#b-tip').textContent = 'Hoặc gọi 0384 176 477 để đặt hàng.';
       $('#backup').hidden = false;
     }
     btn.disabled = false; label();
@@ -119,10 +119,10 @@
   $('#b-zalo').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(orderText());
-      $('#b-tip').textContent = 'Đã chép đơn. Trong Zalo, bà con nhấn giữ ô nhắn tin, chọn Dán, rồi bấm Gửi.';
+      $('#b-tip').textContent = 'Đã chép đơn. Trong Zalo, nhấn giữ ô nhắn tin, chọn Dán, rồi bấm Gửi.';
       location.href = 'https://zalo.me/' + PHONE;
     } catch (_) {
-      $('#b-tip').textContent = 'Máy chưa cho chép đơn. Bà con bấm nút tin nhắn ở trên, hoặc gọi 0384 176 477.';
+      $('#b-tip').textContent = 'Máy chưa cho chép đơn. Vui lòng bấm nút tin nhắn ở trên, hoặc gọi 0384 176 477.';
     }
   });
 
