@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trà Ngũ Vị Thảo Bác Học 3D</title>
+<meta name="claude:search" content="Trang giới thiệu Trà Ngũ Vị Thảo Bác Học với hộp trà 3D xoay được, đi theo người xem qua bốn màn hình cuộn. Người xem kéo để xoay hộp, mở nắp xem gói trà, chọn 1 đến 9 hộp, xem giá rồi sang trang đặt hàng. Nền xanh lá, dải ruy băng kem có chữ chạy.">
+<meta name="description" content="Xoay thử hộp Trà Ngũ Vị Thảo Bác Học: năm vị cây lá phối sẵn, hộp 30 gói túi lọc, giao miễn phí, nhận trà mới trả tiền.">
+<!-- Bản làm thử: chưa cho Google lập chỉ mục -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b3d22">
+<link rel="icon" href="img/dia-ung.jpg">
+<link rel="preload" href="fonts/paytone-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/paytone-one-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#hop-tra">Tới phần chọn số hộp</a>
+
+<div class="page">
+  <!-- Lớp nền: nằm dưới hộp trà 3D -->
+  <div class="bg" aria-hidden="true">
+    <i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i><i class="glow g4"></i>
+    <div class="orbit" id="orbit"></div>
+    <div class="plates">
+      <figure class="p1"><img src="img/dia-ung.jpg" alt=""><figcaption>Ưng bất bạc</figcaption></figure>
+      <figure class="p2"><img src="img/dia-xao.jpg" alt=""><figcaption>Xáo tam phân</figcaption></figure>
+      <figure class="p3"><img src="img/dia-bo.jpg" alt=""><figcaption>Bồ công anh</figcaption></figure>
+      <figure class="p4"><img src="img/dia-muc.jpg" alt=""><figcaption>Cỏ mực</figcaption></figure>
+      <figure class="p5"><img src="img/dia-tre.jpg" alt=""><figcaption>Lá tre gai</figcaption></figure>
+    </div>
+    <svg class="band" id="ribbon"><path id="rib-shade" class="shade"/><path id="rib" class="cream"/><text id="rib-text"><textPath href="#rib" id="rib-run"></textPath></text></svg>
+    <svg class="band" id="wave"><path id="wav-shade" class="shade"/><path id="wav" class="cream"/></svg>
+  </div>
+
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <header>
+    <a class="logo" href="https://trabachoc.github.io/" aria-label="Bác Học, về trang bán trà">
+      <img src="img/chu-bac-hoc.webp" alt="Bác Học" width="670" height="216">
+      <svg viewBox="0 0 160 16" aria-hidden="true"><path d="M3 11C42 1 104 0 157 6 112 5 62 7 20 15 12 16 1 14 3 11Z" fill="#fff"/></svg>
+    </a>
+    <nav aria-label="Trong trang">
+      <a class="pill light" href="#ben-trong">Bên trong hộp</a>
+      <a class="pill dark" href="#bac-hoc">Về Bác Học</a>
+    </nav>
+    <div class="shop">
+      <a class="pill buy" data-order href="https://trabachoc.github.io/?hop=3#dat-hang">Mua ngay</a>
+      <a class="bag" data-order href="https://trabachoc.github.io/?hop=3#dat-hang" aria-label="Đặt 3 hộp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Zm3.5 0V7a3.5 3.5 0 0 1 7 0v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <b id="badge">3</b>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hop-tra">
+      <h1><span>Năm vị cây lá,</span> <span>một ấm trà.</span></h1>
+      <div class="stage" data-pose="hero">
+        <button class="grab" id="grab" type="button" aria-label="Kéo sang trái hoặc phải để xoay hộp trà">
+          <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M11 5 4 12l7 7M21 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="left">
+        <div class="thumbs" role="group" aria-label="Kiểu xem hộp trà">
+          <button type="button" data-view="closed" aria-pressed="true"><img src="img/xem-hop.jpg" alt="Xem hộp trà" width="240" height="240"></button>
+          <button type="button" data-view="open" aria-pressed="false"><img src="img/xem-goi.jpg" alt="Mở nắp xem gói trà" width="240" height="240"></button>
+        </div>
+        <p class="sold"><b>Hơn 2.000 hộp đã bán</b> Nhận trà rồi mới trả tiền.</p>
+      </div>
+
+      <div class="mid">
+        <p class="price" aria-live="polite"><b id="price">239.000đ</b><span id="save">Tiết kiệm 46.000đ</span><span>Giao miễn phí</span></p>
+        <div class="step" role="group" aria-label="Số hộp">
+          <button type="button" id="less" aria-label="Bớt một hộp">−</button>
+          <output id="qty">3 hộp</output>
+          <button type="button" id="more" aria-label="Thêm một hộp">+</button>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="arrows">
+          <button type="button" data-turn="-1" aria-label="Xoay hộp sang trái"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" data-turn="1" aria-label="Xoay hộp sang phải"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="chips" role="group" aria-label="Chọn nhanh số hộp">
+          <button type="button" data-qty="1">1 hộp</button>
+          <button type="button" data-qty="3">3 hộp</button>
+          <button type="button" data-qty="6">6 hộp</button>
+        </div>
+        <a class="cta buy" id="cta" data-order href="https://trabachoc.github.io/?hop=3#dat-hang">Mua 3 hộp</a>
+      </div>
+    </section>
+
+    <section class="story" id="ben-trong">
+      <div class="copy">
+        <p class="eye">Bên trong hộp</p>
+        <h2><span>Mở hộp ra,</span> <span>năm vị đã</span> <span>phối sẵn.</span></h2>
+        <p>Mỗi hộp có 30 gói túi lọc 3 g. Trong gói là ưng bất bạc 30%, xáo tam phân 25%, bồ công anh 25%, cỏ mực 10% và lá tre gai 10%.</p>
+        <a class="cta" href="https://trabachoc.github.io/#cong-dung">Xem từng vị</a>
+      </div>
+      <div class="stage" data-pose="open"></div>
+    </section>
+
+    <section class="story flip" id="bac-hoc">
+      <div class="copy">
+        <p class="eye">Người đứng tên trên hộp</p>
+        <h2><span>Bác Học in</span> <span>mặt mình</span> <span>lên hộp trà.</span></h2>
+        <p>Bác Học sinh năm 1960, quê Quảng Nam, tìm hiểu cây lá và kinh nghiệm dân gian từ lâu. Nhiều người ở xa khó tìm đủ nguyên liệu, nên mới có hộp trà phối sẵn này.</p>
+        <a class="cta" href="https://www.youtube.com/@NguyenBacHoc" target="_blank" rel="noopener">Xem Bác Học trên YouTube</a>
+      </div>
+      <div class="stage" data-pose="small"></div>
+    </section>
+
+    <section class="story last" id="giay-to">
+      <div class="copy">
+        <p class="eye">Hộp trà</p>
+        <h2><span>Thành phần</span> <span>ghi rõ,</span> <span>giấy tờ đủ.</span></h2>
+        <p>Sản phẩm đã tự công bố, bản số 02/AHHA/2026. Nơi sản xuất có chứng nhận ISO 22000:2018. Giao miễn phí, nhận trà rồi mới trả tiền.</p>
+        <a class="cta" href="#hop-tra">Chọn số hộp</a>
+      </div>
+      <div class="stage" data-pose="tilt"></div>
+      <footer>
+        <p>Sản phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.</p>
+        <p class="links"><a href="tel:0384176477">Gọi 0384 176 477</a><a href="https://www.facebook.com/profile.php?id=61594286788848" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@bc.hc847" target="_blank" rel="noopener">TikTok</a><a href="https://vn.shp.ee/r6TyfpME" target="_blank" rel="noopener">Shopee</a></p>
+      </footer>
+    </section>
+  </main>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
