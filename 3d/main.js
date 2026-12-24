@@ -30,8 +30,17 @@ $$('.chips button').forEach(b => b.addEventListener('click', () => pick(+b.datas
 setQty(3);
 
 /* ---------- Chữ hiện dần ---------- */
-const reveal = new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { rootMargin: '-14% 0px -22% 0px' });
-$$('.copy').forEach(el => reveal.observe(el));
+let reveal = null, stacked = null;
+function watchCopy() {
+  // màn hình dọc: chữ nằm trên, hộp nằm dưới, nên chữ chỉ hiện khi màn đó đã lên gần đúng chỗ
+  const now = innerWidth <= 900;
+  if (now === stacked) return;
+  stacked = now; reveal?.disconnect();
+  reveal = new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { rootMargin: now ? '-8% 0px -71% 0px' : '-14% 0px -40% 0px' });
+  $$('.copy').forEach(el => reveal.observe(el));
+}
+watchCopy();
+addEventListener('resize', watchCopy);
 
 /* ---------- Ruy băng và sóng, vẽ theo bề ngang màn hình ---------- */
 const stages = $$('.stage').map(el => ({ el, kind: el.dataset.pose, sec: el.closest('section') }));
@@ -135,6 +144,11 @@ async function start3d() {
     };
     const A = one(a), B = one(b), o = {};
     for (const n in A) o[n] = mix(A[n], B[n], k);
+    if (stacked && b !== a) {
+      // giữa hai màn hộp lên giữa màn hình, rồi lui xuống dưới trước khi chữ của màn mới hiện ra
+      const left = b.at - y, p = 1 - left / (b.at - a.at), mid = sh * .54;
+      o.y = p < .4 ? mix(A.y, mid, smooth(p / .4)) : mix(mid, B.y + left, smooth((p - .66) / .18));
+    }
     return o;
   };
 
@@ -144,15 +158,16 @@ async function start3d() {
     const raw = (now - last) / 1000, dt = Math.min(raw, .05); last = now;
     if (!calm.matches) marquee(dt);
     const away = 1 - smooth((scrollY / vh - .06) / .24);      // giá mờ đi trước khi hộp trượt qua
-    if (away !== faded) { faded = away; $('.mid').style.opacity = stages[0].el.style.opacity = away; }
+    if (away !== faded) { faded = away; $('.mid').style.opacity = $('.chips').style.opacity = stages[0].el.style.opacity = away; }
     if (!ready || !sw) return;
     if (!born) { born = now; pose.visible = true; }
 
     // máy yếu thì giảm độ nét để giữ độ mượt
     if (++seen > 40 && raw < .2) { slow = mix(slow, raw, .04); if (slow > .028 && ratio > 1) { ratio = Math.max(1, ratio - .35); slow = 0; seen = 0; size(); } }
 
-    const want = target(scrollY), f = calm.matches || !cur ? 1 : 1 - Math.exp(-dt * 9);
-    if (!cur) cur = want; else for (const n in want) cur[n] = mix(cur[n], want[n], n === 'open' ? (calm.matches ? 1 : 1 - Math.exp(-dt * 5)) : f);
+    const want = target(scrollY);
+    const speed = n => n === 'open' ? 5 : n === 'y' && stacked ? 18 : 9;
+    if (!cur) cur = want; else for (const n in want) cur[n] = mix(cur[n], want[n], calm.matches ? 1 : 1 - Math.exp(-dt * speed(n)));
 
     if (!drag) {
       if (!calm.matches) yaw += dt * .62 * (1 - .7 * Math.cos(yaw));   // chậm lại khi mặt trước hướng ra
@@ -176,18 +191,17 @@ async function start3d() {
 
   /* kéo để xoay: nút dưới hộp và cả vùng quanh hộp */
   const turn = (a) => { nudge += a; };
-  const grabbers = [...$$('.stage')];
-  grabbers.forEach(el => {
+  $$('.stage').forEach(el => {
     el.addEventListener('pointerdown', e => {
       if (e.button) return;
-      drag = { id: e.pointerId, x: e.clientX, t: e.timeStamp, moved: 0, onBtn: !!e.target.closest('.grab') };
+      drag = { id: e.pointerId, x: e.clientX, t: e.timeStamp };
       spinV = 0; nudge = 0;
       el.setPointerCapture(e.pointerId);
     });
     el.addEventListener('pointermove', e => {
       if (!drag || drag.id !== e.pointerId) return;
       const dx = e.clientX - drag.x, dtm = Math.max(1, e.timeStamp - drag.t);
-      yaw += dx * .011; drag.moved += Math.abs(dx);
+      yaw += dx * .011;
       spinV = mix(spinV, clamp(dx * .011 / dtm * 1000, -9, 9), .5);
       drag.x = e.clientX; drag.t = e.timeStamp;
     });
