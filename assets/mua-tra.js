@@ -75,6 +75,17 @@
     E(n).addEventListener('input', () => { try { sessionStorage['don-' + n] = E(n).value; } catch (_) {} });
   });
 
+  // xem lại đơn gần nhất trên máy này; chỉ giữ món và số tiền, không giữ tên, số điện thoại, địa chỉ
+  const showLast = () => {
+    try {
+      const d = JSON.parse(localStorage.donTra || 'null');
+      if (!d) return;
+      $('#last-order p').textContent = `Ngày ${d.ngay}: ${d.mon}, đã gồm thuế và phí giao hàng. Trả tiền khi nhận hàng. Đà Nẵng giao 1 ngày, tỉnh khác 3 đến 4 ngày.`;
+      $('#last-order').hidden = false;
+    } catch (_) {}
+  };
+  showLast();
+
   const valid = () => {
     $('#e-send').textContent = '';
     $('#backup').hidden = true;
@@ -95,6 +106,8 @@
       const reply = await res.json();
       if (!reply.ok) throw Object.assign(new Error('not saved'), {code: 2});
       $('#done-tip').textContent = `${n} hộp, ${sum}, miễn phí giao. Cửa hàng sẽ gọi số ${cleanPhone()} để xác nhận rồi gửi trà đi. Nhận trà rồi mới trả tiền.`;
+      try { localStorage.donTra = JSON.stringify({ngay: new Date().toLocaleDateString('vi-VN'), mon: `${n} hộp Trà Ngũ Vị Thảo Bác Học, ${sum}`}); } catch (_) {}
+      showLast();
       $('#fields').hidden = true; $('#done').hidden = false;
       $('#done').focus({preventScroll: true});
       f.scrollIntoView({block: 'start'});
