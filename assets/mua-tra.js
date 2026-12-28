@@ -99,6 +99,7 @@
     const btn = f.querySelector('[type=submit]'), n = qty(), sum = vnd(price(n));
     const data = new URLSearchParams(new FormData(f));
     data.set('phone', cleanPhone());
+    data.set('source', 'landing'); // để bảng đơn ghi đúng kênh
     btn.disabled = true; btn.textContent = 'Đang gửi đơn…';
     try {
       // Apps Script ghi đơn vào Google Sheet rồi trả về {ok: true}; chỉ báo đã nhận khi có câu trả lời đó
