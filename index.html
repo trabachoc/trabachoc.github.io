@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/mua-tra.css?v=15">
+<link rel="stylesheet" href="assets/mua-tra.css?v=16">
 <script>try{if(localStorage.fs==="1")document.documentElement.classList.add("big")}catch(e){}</script>
 </head>
 <body>
@@ -50,6 +50,7 @@
   <div class="in panel">
     <h2>Mua 3 hộp, tiết kiệm 46.000đ</h2>
     <p class="lead">Chọn số hộp và điền địa chỉ, trà được giao tận nhà. Nhận trà rồi mới trả tiền.</p>
+    <details class="last-order" id="last-order" hidden><summary>Xem lại đơn đã đặt</summary><p></p></details>
     <form id="order" data-url="https://script.google.com/macros/s/AKfycbzuxfjW-rcUp-8TIySIGT43UkbIXiTR7RqtU8HRyA84Tzg65ZkBuPVd4tU7YIjW74jH/exec" novalidate>
       <div id="fields">
         <fieldset class="qty">
@@ -64,6 +65,7 @@
             <p><span>Phí giao hàng</span> <b>Miễn phí</b></p>
             <p class="total"><span id="t-qty">3 hộp</span> <b id="t-sum">239.000đ</b></p>
           </div>
+          <p class="terms">Giá đã gồm thuế và phí giao hàng. Trả tiền khi nhận hàng, được xem hàng trước. Đà Nẵng giao 1 ngày, tỉnh khác 3 đến 4 ngày.</p>
           <button class="nudge" id="nudge" type="button" hidden></button>
           <h3>Gửi trà cho ai?</h3>
           <label for="f-name">Họ và tên</label>
@@ -76,6 +78,7 @@
           <textarea id="f-addr" name="address" rows="2" autocomplete="street-address" required maxlength="300" placeholder="Số nhà, đường, phường/xã, tỉnh/thành" aria-describedby="e-address"></textarea>
           <p class="err" id="e-address"></p>
           <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="small">Bấm Mua ngay là đồng ý với <a href="https://ahhahddt-gif.github.io/website-bac-hoc/chinh-sach.html" target="_blank" rel="noopener">Chính sách mua hàng</a> và <a href="https://ahhahddt-gif.github.io/website-bac-hoc/chinh-sach.html#du-lieu" target="_blank" rel="noopener">cách dùng thông tin cá nhân</a>.</p>
           <button class="btn" type="submit">Mua ngay</button>
           <p class="err" id="e-send" role="alert"></p>
           <div class="backup" id="backup" hidden>
@@ -83,7 +86,7 @@
             <button class="btn alt" id="b-zalo" type="button">Gửi đơn qua Zalo</button>
             <p class="small" id="b-tip" role="status"></p>
           </div>
-          <p class="small"><b>Chưa phải trả tiền lúc này.</b> Đà Nẵng 1 ngày có trà, tỉnh khác 3 đến 4 ngày.</p>
+          <p class="small"><b>Chưa phải trả tiền lúc này.</b></p>
           <p class="small">Thông tin chỉ dùng để gọi xác nhận và giao hàng.</p>
         </div>
       </div>
@@ -107,6 +110,16 @@
       <button type="button" data-p="5,6,7"><img src="docs/thumb5.jpg" alt="" loading="lazy"><span>Phiếu kết quả thử nghiệm của VNTEST, ngày 16/10/2026</span></button>
       <button type="button" data-p="8"><img src="docs/thumb8.jpg" alt="" loading="lazy"><span>Chứng nhận ISO 22000:2018 của nơi sản xuất</span></button>
     </div>
+    <h3 class="goods-h">Thông tin trên nhãn</h3>
+    <dl class="goods">
+      <div><dt>Khối lượng tịnh</dt><dd>90 g (30 gói x 3 g)</dd></div>
+      <div><dt>Thành phần</dt><dd>Ưng bất bạc 30%, xáo tam phân 25%, bồ công anh 25%, cỏ mực 10%, lá tre gai 10%</dd></div>
+      <div><dt>Hạn sử dụng</dt><dd>24 tháng kể từ ngày sản xuất, ngày in trên bao bì</dd></div>
+      <div><dt>Cảnh báo</dt><dd>Không dùng sản phẩm đã hết hạn hoặc có dấu hiệu hư hỏng</dd></div>
+      <div><dt>Xuất xứ</dt><dd>Việt Nam</dd></div>
+      <div><dt>Nơi sản xuất</dt><dd>Công ty TNHH Hoàng Thảo Mộc, Khu phố 3, phường Hàm Rồng, tỉnh Thanh Hóa</dd></div>
+      <div><dt>Chịu trách nhiệm</dt><dd>Công ty TNHH Thương mại AHHA, 28 Hoàng Công Chất, phường Ngũ Hành Sơn, TP Đà Nẵng</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -243,6 +256,6 @@
 
 <div class="dock" id="dock"><a class="btn alt" href="tel:0384176477">Gọi điện</a><a class="btn" id="dock-go" href="#dat-hang">Mua trà</a></div>
 <dialog id="dv" aria-label="Bản chụp giấy tờ"><div class="bar"><b></b><button type="button">Đóng</button></div><div class="pages"></div></dialog>
-<script src="assets/mua-tra.js?v=15"></script>
+<script src="assets/mua-tra.js?v=16"></script>
 </body>
 </html>
